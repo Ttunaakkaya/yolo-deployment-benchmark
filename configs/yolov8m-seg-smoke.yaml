@@ -1,0 +1,33 @@
+# SMOKE TEST config — minimal matrix to verify the full pipeline works end-to-end.
+# Once this passes, run the full yolov8m-seg.yaml.
+
+model:
+  name: "yolov8m-seg-smoke"
+  weights: "yolov8m-seg.pt"
+  task: "segment"
+
+# Tiny matrix: 2 batch × 2 res × 1 instance × 1 precision = 4 scenarios
+matrix:
+  batch_sizes: [1, 4]
+  resolutions: [320, 640]
+  num_instances: [1]
+  precisions: ["fp16"]
+
+# Reduced iterations for speed (still respects warm-up + measure pattern)
+protocol:
+  warmup_iters: 20              # reduced from 50
+  measure_iters: 100            # reduced from 500
+  repeats: 2                    # reduced from 3
+
+gpu_monitor:
+  sample_hz: 10
+  device_index: 0
+
+output:
+  results_dir: "results"
+  csv_filename: "{model}_{timestamp}.csv"
+  json_filename: "{model}_{timestamp}.json"
+
+# 4 scenarios × 2 repeats = 8 runs
+# Each run: 20 warmup + 100 measure = 120 iters
+# Estimated: 3-5 minutes total

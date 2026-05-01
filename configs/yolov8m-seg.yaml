@@ -1,0 +1,35 @@
+# Benchmark parameter matrix
+# Single source of truth — change values here, runner reads them all
+
+model:
+  name: "yolov8m-seg"
+  weights: "yolov8m-seg.pt"   # auto-downloaded by Ultralytics on first use
+  task: "segment"
+
+# Matrix axes (cartesian product = total scenarios)
+matrix:
+  batch_sizes: [1, 2, 4, 8, 16]
+  resolutions: [320, 640, 960, 1280]
+  num_instances: [1, 2, 4]      # parallel model copies sharing the GPU
+  precisions: ["fp16", "fp32"]
+
+# Measurement protocol
+protocol:
+  warmup_iters: 50              # not counted
+  measure_iters: 500            # counted
+  repeats: 3                    # full re-runs per scenario, results averaged
+
+# GPU monitoring
+gpu_monitor:
+  sample_hz: 10                 # NVML polling frequency (Hz)
+  device_index: 0
+
+# Output
+output:
+  results_dir: "results"
+  csv_filename: "{model}_{timestamp}.csv"
+  json_filename: "{model}_{timestamp}.json"
+
+# Total scenarios = 5 * 4 * 3 * 2 = 120 unique configs
+# With 3 repeats = 360 runs
+# Estimated time on RTX 4090: ~1.5-3 hours depending on resolution mix

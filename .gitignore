@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights (büyük dosyalar, repo'ya girmesin)
+*.pt
+*.onnx
+*.engine
+weights/
+
+# Benchmark results (her run'da değişir, lokal kalsın)
+results/*.csv
+results/*.json
+results/*.log
+
+# OS
+.DS_Store
+Thumbs.db
